@@ -16,7 +16,7 @@ class FakeUpstream:
 
     async def chat(self, payload):
         self.received = payload
-        last = payload["messages"][-1]["content"]
+        last = payload["messages"][-1]["content"] if payload["messages"] else ""
         return {"choices": [{"message": {"role": "assistant", "content": f"echo: {last}"}}]}
 
 
