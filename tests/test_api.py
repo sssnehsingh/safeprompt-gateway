@@ -45,3 +45,17 @@ def test_redis_down_fails_closed():
 def test_scan_endpoint():
     r = client().post("/v1/scan", json={"text": "mail a@b.com"})
     assert r.json()["entities"][0]["type"] == "EMAIL"
+
+def test_empty_messages():
+    r = client().post("/v1/chat/completions", json={"model": "m", "messages": []})
+    assert r.status_code == 200
+
+
+def test_unknown_role():
+    r = client().post("/v1/chat/completions", json={"model": "m", "messages": [{"role": "alien", "content": "hi"}]})
+    assert r.status_code == 200
+
+
+def test_missing_model_returns_422():
+    r = client().post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "hi"}]})
+    assert r.status_code == 422
