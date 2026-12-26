@@ -20,6 +20,8 @@ class ChatCompletionRequest(BaseModel):
 async def chat_completions(req: ChatCompletionRequest):
     await asyncio.sleep(0.05)  # simulate 50ms upstream LLM latency
     last_msg = req.messages[-1].content if req.messages else ""
+    
+    print("UPSTREAM RECEIVED:", last_msg)
     return {
         "id": f"chatcmpl-mock-{int(time.time())}",
         "object": "chat.completion",
