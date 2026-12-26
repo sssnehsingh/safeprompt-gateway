@@ -29,8 +29,9 @@ SafePrompt Gateway
   ▼
 Client
   Receives: "You said: My PAN is ABCPK1234F"
+```
 
-  ### Live Demo (3-Terminal Proof)
+### Live Demo (3-Terminal Proof)
 
 **1. Mock Upstream (Port 9000) — Receives only the masked placeholder:**
 ![Terminal 1 output](docs/terminal1.png)
